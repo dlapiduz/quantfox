@@ -85,6 +85,19 @@ make e2e     # headless Firefox against real sites; screenshots the popup into b
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) and the [spec](docs/spec.md).
 
+## Building from source (for addons.mozilla.org reviewers)
+
+The add-on is plain `tsc` output: no bundler, no minifier, no runtime
+dependencies. On macOS or Linux, with Node 24 (any Node ≥ 23.6) and npm:
+
+```sh
+cd extension
+npm ci
+npm run build    # writes extension/dist/, which is exactly what's in the package
+```
+
+`npm run package` then zips `extension/dist/` with `web-ext build`.
+
 ## License
 
 [MIT](LICENSE)

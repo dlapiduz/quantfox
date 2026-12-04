@@ -2,7 +2,8 @@
 
 **Is my connection to this site quantum-safe? Does the site have IPv6?**
 QuantFox is a Firefox add-on that answers both in the toolbar, for every tab,
-from what Firefox itself measured. Nothing is guessed and nothing is sent
+from what Firefox itself measured: the icon shows the first, the popup
+both. Nothing is guessed and nothing is sent
 anywhere.
 
 <p>
@@ -22,20 +23,17 @@ along with IPv6, the other "is this site keeping up?" signal.
 ## The icon
 
 The icon is a lattice, as in the lattice-based ML-KEM that makes a key
-exchange quantum-safe. Its colour is the post-quantum answer; the badge is
-IPv6.
+exchange quantum-safe. Its colour and shape are the post-quantum answer.
 
 | Icon | Meaning |
 |---|---|
-| green lattice | Quantum-safe key exchange |
+| green lattice with a check mark | Quantum-safe key exchange |
 | yellow lattice | Classical key exchange: not quantum-safe |
-| red lattice | This page is `http:` (if the site has HTTPS, the popup offers to switch) |
-| red lattice, struck through | The site has no working HTTPS (Firefox's reason is in the popup) |
+| red open padlock | This page is `http:`, but the site has HTTPS (the popup offers to switch) |
+| red padlock, struck through | The site has no working HTTPS (Firefox's reason is in the popup) |
 | grey lattice | Checking, or Firefox couldn't tell (offline, timed out) |
-| `v6` badge, blue | The site has IPv6 and you're using it |
-| `v6` badge, grey | The site has IPv6; you connected over IPv4 |
 
-Hover for both answers in words. Click for the details: key exchange and TLS
+Hover for the answer in words. Click for IPv6 and the details: key exchange and TLS
 version, whether the certificate signatures are post-quantum, who issued the
 certificate and until when, ECH and HSTS, and the site's addresses. If the
 certificate chains to a root installed on your computer (a corporate proxy,

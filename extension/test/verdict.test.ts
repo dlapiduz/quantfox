@@ -125,30 +125,36 @@ describe("IPv6 verdict", () => {
 });
 
 describe("toolbar look", () => {
-  it("colours by post-quantum and badges by IPv6", () => {
-    const safeV6 = visualFor(judge({ url: "https://site.test/", ip: "2001:db8::1", tls: tls() }));
-    assert.deepEqual([safeV6.color, safeV6.glyph, safeV6.badgeText, safeV6.badgeColor], [COLORS.quantumSafe, "lattice", "v6", COLORS.v6Used]);
+  it("is a lattice with a check when quantum-safe, a plain yellow lattice when classical", () => {
+    const safe = visualFor(judge({ url: "https://site.test/", ip: "2001:db8::1", tls: tls() }));
+    assert.deepEqual([safe.color, safe.glyph], [COLORS.quantumSafe, "lattice-check"]);
+    const classical = visualFor(judge({ url: "https://site.test/", tls: tls({ group: "x25519", postQuantum: false }) }));
+    assert.deepEqual([classical.color, classical.glyph], [COLORS.classical, "lattice"]);
+  });
 
-    const classicV4 = visualFor(judge({ url: "https://site.test/", ip: "192.0.2.1", tls: tls({ group: "x25519", postQuantum: false }) }));
-    assert.deepEqual([classicV4.color, classicV4.badgeText, classicV4.badgeColor], [COLORS.classical, "v6", COLORS.v6Available]);
-
-    const http = visualFor(judge({ url: "http://site.test/", ip: "192.0.2.1" }, done(tls({ from: "check" })), dns([])));
-    assert.deepEqual([http.color, http.glyph, http.badgeText], [COLORS.notEncrypted, "lattice", ""]);
-
+  it("is a red padlock when the page isn't encrypted: open if the site has HTTPS, struck through if not", () => {
+    const http = visualFor(judge({ url: "http://site.test/" }, done(tls({ from: "check" }))));
+    assert.deepEqual([http.color, http.glyph], [COLORS.notEncrypted, "open-lock"]);
     const noHttps = visualFor(judge({ url: "http://site.test/" }, done(tls({ group: undefined, error: "refused" }))));
-    assert.deepEqual([noHttps.color, noHttps.glyph], [COLORS.notEncrypted, "struck"]);
+    assert.deepEqual([noHttps.color, noHttps.glyph], [COLORS.notEncrypted, "no-lock"]);
+  });
+
+  it("is grey while checking or when Firefox couldn't tell, faint for non-websites", () => {
+    assert.equal(visualFor(judge({ url: "https://site.test/" }, pending)).color, COLORS.quiet);
+    assert.equal(visualFor(judge({ url: "https://site.test/" }, { kind: "failed", error: "offline" })).color, COLORS.unknown);
+    assert.equal(visualFor(judge({ url: "about:preferences" })).glyph, "faint");
+  });
+
+  it("says the post-quantum answer in the tooltip, so colour is never the only signal; IPv6 is in the popup only", () => {
+    const v = visualFor(judge({ url: "https://site.test/", ip: "2001:db8::1", tls: tls() }));
+    assert.equal(v.title, "QuantFox · site.test\nQuantum-safe key exchange (mlkem768x25519)");
+    assert.doesNotMatch(v.title, /IPv6/);
   });
 
   it("adds a line when a root installed on this computer is in the path", () => {
     const cert = { issuer: "Homelab CA", signatures: ["ECDSA"], pqAuth: "classical" as const, installedRoot: "Homelab CA" };
     const v = visualFor(judge({ url: "https://nas.test/", ip: "192.0.2.1", tls: tls({ cert }) }));
-    assert.equal(v.title.split("\n").length, 4);
-    assert.match(v.title, /root installed on this computer \(Homelab CA\)/);
-  });
-
-  it("puts both answers in the tooltip, so colour is never the only signal", () => {
-    const v = visualFor(judge({ url: "https://site.test/", ip: "192.0.2.1", tls: tls() }));
     assert.equal(v.title.split("\n").length, 3);
-    assert.match(v.title, /^QuantFox · site\.test\nQuantum-safe .*\nIPv6: /);
+    assert.match(v.title, /root installed on this computer \(Homelab CA\)/);
   });
 });

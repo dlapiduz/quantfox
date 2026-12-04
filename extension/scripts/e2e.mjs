@@ -64,7 +64,7 @@ async function report() {
   const tabs = [];
   for (const t of await browser.tabs.query({})) {
     if (t.url?.startsWith("moz-extension:")) continue;
-    tabs.push({ id: t.id, url: t.url ?? "", title: await browser.action.getTitle({ tabId: t.id }), badge: await browser.action.getBadgeText({ tabId: t.id }) });
+    tabs.push({ id: t.id, url: t.url ?? "", title: await browser.action.getTitle({ tabId: t.id }) });
   }
   const hasAccess = await browser.permissions.contains({ origins: ["http://*/*", "https://*/*"] });
   for (const t of tabs) await browser.tabs.create({ url: "popup.html?tab=" + t.id, active: false });
@@ -148,7 +148,7 @@ try {
   mkdirSync(out, { recursive: true });
   for (const t of answer.tabs) {
     const lines = t.title.split("\n");
-    console.log(`\n${t.url || "(no url)"}  [badge: ${t.badge || "none"}]\n  ${(lines.length > 1 ? lines.slice(1) : lines).join("\n  ")}`);
+    console.log(`\n${t.url || "(no url)"}\n  ${(lines.length > 1 ? lines.slice(1) : lines).join("\n  ")}`);
     if (/^https?:/.test(t.url) && t.title === "QuantFox") failed = true; // never got facts for this tab
     const popup = contexts.find((c) => c.url.endsWith(`popup.html?tab=${t.id}`));
     if (!popup || !/^https?:/.test(t.url)) continue;

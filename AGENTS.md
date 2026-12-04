@@ -9,7 +9,7 @@ A Firefox add-on (MV3). What it is and why: `docs/spec.md`. Words:
 - `extension/`: TypeScript, no bundler, no runtime dependencies. Decisions
   are pure and tested:
   - `verdict.ts`: facts → verdict and tooltip text
-  - `visual.ts`: verdict → colour, glyph, badge, tooltip
+  - `visual.ts`: verdict → colour, glyph, tooltip (the icon is post-quantum only; IPv6 lives in the popup)
   - `connection.ts`: Firefox security info and errors → `TlsInfo`
   - `certs.ts`: certificate chain → issuer, expiry, signature algorithms
     (reads the OID from DER), installed root

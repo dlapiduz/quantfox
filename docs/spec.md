@@ -9,8 +9,8 @@ with nobody's browsing leaving their machine
 ## In one line
 
 A Firefox add-on whose toolbar icon tells you, for the page you're on,
-whether your connection to the site is **quantum-safe** and whether the site
-**supports IPv6**, without having to open anything.
+whether your connection to the site is **quantum-safe**; one click shows
+whether the site **supports IPv6**, and the details behind both.
 
 ## Why
 
@@ -45,28 +45,22 @@ exchange. The popup says "key exchange" so nobody reads more into it.
 
 ## At a glance: the toolbar icon
 
-Drawn per tab. **Colour and glyph = post-quantum. Badge = IPv6.**
-
-The glyph is a lattice (3×3 nodes, grid plus one diagonal), after the
-lattice-based ML-KEM, drawn as vectors in `icon.ts` so it's sharp at 16 px.
+Drawn per tab, by `icon.ts`, as vectors so it's sharp at 16 px. **The icon
+is post-quantum only;** IPv6 is in the popup.
 
 | State | Icon | Tooltip line |
 |---|---|---|
-| Quantum-safe | green lattice `#03bf31` | Quantum-safe key exchange (mlkem768x25519) |
+| Quantum-safe | green lattice `#03bf31` with a check mark | Quantum-safe key exchange (mlkem768x25519) |
 | Classical | yellow lattice `#fbbc01` | Classical key exchange (x25519), not quantum-safe |
-| Not encrypted (`http:` page) | red lattice `#fb101c` | Not encrypted: this page is HTTP, but the site has HTTPS (quantum-safe, mlkem768x25519) |
-| No working HTTPS | red lattice, struck through | No working HTTPS: Peer's Certificate has expired |
+| Not encrypted (`http:` page; the site has HTTPS) | red `#fb101c` open padlock | Not encrypted: this page is HTTP, but the site has HTTPS (quantum-safe, mlkem768x25519) |
+| No working HTTPS | red padlock, struck through | No working HTTPS: Peer's Certificate has expired |
 | Checking | light grey lattice | Checking key exchange… |
 | Unknown (Firefox couldn't tell) | grey lattice | Couldn't check key exchange: *reason* |
 | Not a website (`about:`, `file:`, add-on pages) | faint grey lattice | Not a website |
 
-| IPv6 | Badge |
-|---|---|
-| Site has IPv6 **and** this connection used it | `v6` on blue |
-| Site has IPv6, connection used IPv4 | `v6` on slate grey |
-| No IPv6 / unknown | no badge |
-
-The tooltip always spells out both lines, so colour is never the only signal.
+The lattice is after lattice-based ML-KEM. Quantum-safe and classical differ
+in shape (the check mark), not only colour, and the tooltip always says the
+answer in words.
 
 ## The popup
 
@@ -95,7 +89,7 @@ http page / no info ──▶ HEAD https://host/ (no cookies) through Firefox
                                               │
                        dns.resolve(host) → AAAA, A
                                               ▼
-                       verdict ▶ icon + badge + tooltip (per tab)
+                       verdict ▶ icon + tooltip (per tab); IPv6 in the popup
 ```
 
 - `getSecurityInfo` only answers inside a **blocking** `onHeadersReceived`
@@ -172,6 +166,3 @@ The icon stays two signals; these would go in the popup.
 ## Open questions
 
 1. Listed on addons.mozilla.org, or unlisted?
-2. Colour-blind check: every state but "no working HTTPS" is the same
-   lattice in a different colour (the tooltip always says it in words).
-   Should quantum-safe and classical differ in shape too?

@@ -3,8 +3,8 @@ import type { Glyph } from "./visual.ts";
 
 type Ctx = OffscreenCanvasRenderingContext2D | CanvasRenderingContext2D;
 
-// The lattice: 3×3 nodes joined in a grid, with one diagonal (design: QuantFox
-// icons, redrawn as vectors so they stay sharp from 16 px up).
+// The lattice: 3×3 nodes joined in a grid, with one diagonal, redrawn as
+// vectors so it stays sharp from 16 px up.
 const AT = [4.5, 16, 27.5];
 const NODE = 3.3;
 const LINE = 2.3;
@@ -14,11 +14,18 @@ export function drawIcon(ctx: Ctx, size: number, color: string, glyph: Glyph): v
   ctx.save();
   ctx.scale(k, k);
   ctx.clearRect(0, 0, 32, 32);
+  ctx.lineCap = "round";
+  ctx.lineJoin = "round";
+  if (glyph === "open-lock" || glyph === "no-lock") padlock(ctx, color, glyph === "no-lock");
+  else lattice(ctx, color, glyph);
+  ctx.restore();
+}
+
+function lattice(ctx: Ctx, color: string, glyph: Glyph): void {
   ctx.globalAlpha = glyph === "faint" ? 0.55 : 1;
   ctx.strokeStyle = color;
   ctx.fillStyle = color;
   ctx.lineWidth = LINE;
-  ctx.lineCap = "round";
   ctx.beginPath();
   for (const a of AT) {
     ctx.moveTo(AT[0]!, a);
@@ -36,22 +43,66 @@ export function drawIcon(ctx: Ctx, size: number, color: string, glyph: Glyph): v
       ctx.fill();
     }
   }
-  if (glyph === "struck") {
-    // Knock a gap out of the lattice, then draw the slash in it.
+  if (glyph === "lattice-check") {
+    // A check mark on a disc in the corner, cut out of the lattice.
     ctx.globalCompositeOperation = "destination-out";
-    ctx.lineWidth = 7;
     ctx.beginPath();
-    ctx.moveTo(1, 1); // against the lattice's own diagonal, so it reads as a strike
-    ctx.lineTo(31, 31);
-    ctx.stroke();
+    ctx.arc(24, 24, 9.6, 0, 2 * Math.PI);
+    ctx.fill();
     ctx.globalCompositeOperation = "source-over";
-    ctx.lineWidth = 3;
     ctx.beginPath();
-    ctx.moveTo(2.5, 2.5);
-    ctx.lineTo(29.5, 29.5);
+    ctx.arc(24, 24, 8, 0, 2 * Math.PI);
+    ctx.fill();
+    ctx.strokeStyle = "#fff";
+    ctx.lineWidth = 2.6;
+    ctx.beginPath();
+    ctx.moveTo(19.8, 24.4);
+    ctx.lineTo(22.9, 27.4);
+    ctx.lineTo(28.2, 21);
     ctx.stroke();
   }
-  ctx.restore();
+}
+
+/** A white padlock, open, on a red rounded square; struck through when the site has no working HTTPS. */
+function padlock(ctx: Ctx, color: string, struck: boolean): void {
+  ctx.fillStyle = color;
+  roundRect(ctx, 1, 1, 30, 30, 8);
+  ctx.fill();
+  ctx.fillStyle = "#fff";
+  ctx.strokeStyle = "#fff";
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.moveTo(11, 15);
+  ctx.lineTo(11, 9);
+  ctx.arc(16, 9, 5, Math.PI, 0);
+  ctx.lineTo(21, 10.5);
+  ctx.stroke();
+  roundRect(ctx, 8, 14.5, 16, 12, 2.5);
+  ctx.fill();
+  if (struck) {
+    ctx.strokeStyle = color; // knock the slash out of the white glyph
+    ctx.lineWidth = 6;
+    ctx.beginPath();
+    ctx.moveTo(5, 27);
+    ctx.lineTo(27, 5);
+    ctx.stroke();
+    ctx.strokeStyle = "#fff";
+    ctx.lineWidth = 2.6;
+    ctx.beginPath();
+    ctx.moveTo(6, 26);
+    ctx.lineTo(26, 6);
+    ctx.stroke();
+  }
+}
+
+function roundRect(ctx: Ctx, x: number, y: number, w: number, h: number, r: number): void {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
 }
 
 const cache = new Map<string, Record<string, ImageData>>();

@@ -4,8 +4,9 @@
 
 First version.
 
-- Toolbar icon per tab: a lattice whose colour is the post-quantum key exchange verdict, and
-  IPv6 (badge), with both answers in the tooltip.
+- Toolbar icon per tab for the post-quantum key exchange: a green lattice
+  with a check mark (quantum-safe), a yellow lattice (classical), a red
+  padlock (`http:`), with the answer in the tooltip. IPv6 is in the popup.
 - `http:` pages: whether the site has working HTTPS, its key exchange, and a
   *Switch to HTTPS* button.
 - Popup: key exchange and TLS version, whether the signatures are

@@ -254,9 +254,6 @@ async function render(tabId: number): Promise<View | undefined> {
   try {
     await Promise.all([
       browser.action.setIcon({ tabId, imageData: iconImages(look.color, look.glyph) as never }),
-      browser.action.setBadgeText({ tabId, text: look.badgeText }),
-      browser.action.setBadgeBackgroundColor({ tabId, color: look.badgeColor }),
-      browser.action.setBadgeTextColor({ tabId, color: "#ffffff" }),
       browser.action.setTitle({ tabId, title: look.title }),
     ]);
   } catch {

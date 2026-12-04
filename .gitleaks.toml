@@ -1,0 +1,12 @@
+# Secret scanning: gitleaks' default rules, plus the few allowances this
+# project needs. Used by the pre-commit hook (.githooks/pre-commit),
+# `make secrets` and CI.
+title = "QuantFox"
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "TLS key exchange group names (e.g. mlkem768x25519) sit next to the word 'key' but aren't keys"
+regexTarget = "secret"
+regexes = ['''(?i)^(x25519|secp256r1|secp384r1)?(mlkem|kyber|xyber)\d+(x25519|draft00|d00)?$''']

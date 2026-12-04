@@ -22,6 +22,9 @@ A Firefox add-on (MV3). What it is and why: `docs/spec.md`. Words:
 - Tests run straight from `.ts` with `node --test` (type stripping): erasable
   syntax only (no enums, namespaces or parameter properties), and imports
   name `.ts` files. Certificate fixtures are in `extension/test/fixtures/`.
+- Secrets: `make hooks` enables a gitleaks pre-commit hook; CI scans the
+  full history. Never bypass it with `--no-verify`; fix false positives
+  narrowly in `.gitleaks.toml`.
 - `make check` before every commit (it includes `web-ext lint`, the linter
   addons.mozilla.org runs). `make e2e` after changing the Firefox wiring.
 - `scripts/e2e.mjs` drives headless Firefox over WebDriver BiDi with DNS over

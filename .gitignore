@@ -4,3 +4,10 @@ extension/dist/
 *.pem
 .DS_Store
 __pycache__/
+# Never commit credentials
+.env
+.env.*
+*.key
+*.p12
+*.pfx
+.amo-upload-uuid

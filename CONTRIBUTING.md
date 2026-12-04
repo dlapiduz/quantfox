@@ -10,9 +10,10 @@ is "unknown", with the reason. No guessing from CDNs, headers or lists.
 
 ## Setup
 
-Needs Node ≥ 23.6 and Firefox.
+Needs Node ≥ 23.6, Firefox and [gitleaks](https://github.com/gitleaks/gitleaks).
 
 ```sh
+make hooks   # once per clone: refuse commits that contain secrets (API keys, tokens, private keys)
 make check   # type-check, unit tests, build, Mozilla's add-on linter (web-ext lint)
 make e2e     # installs QuantFox in a throwaway headless Firefox, visits real sites,
              # prints each tab's verdict and screenshots the popup into bin/e2e
@@ -32,5 +33,8 @@ Firefox. Words we use: [CONTEXT.md](CONTEXT.md).
   `.ts` files. Tests run straight from source with `node --test`.
 - No runtime dependencies and no bundler: the shipped code is `tsc` output,
   so reviewers can rebuild it exactly.
+- Never commit credentials. The pre-commit hook and CI run gitleaks; if it
+  flags something that isn't a secret, add a narrow allowance to
+  `.gitleaks.toml` rather than skipping the hook.
 - Run `make check` before pushing; run `make e2e` if you touched
   `background.ts` or `popup.ts`.

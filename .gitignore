@@ -1,0 +1,6 @@
+node_modules/
+extension/dist/
+/bin/
+*.pem
+.DS_Store
+__pycache__/

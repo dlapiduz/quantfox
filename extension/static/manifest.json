@@ -1,0 +1,43 @@
+{
+  "manifest_version": 3,
+  "name": "QuantFox",
+  "version": "0.1.0",
+  "description": "Shows in the toolbar whether your connection to a site is quantum-safe (post-quantum key exchange) and whether the site supports IPv6. Reads only what Firefox already knows; sends nothing anywhere.",
+  "homepage_url": "https://github.com/dlapiduz/quantfox",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "quantfox@dlapiduz.github.io",
+      "strict_min_version": "142.0",
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ]
+      }
+    }
+  },
+  "icons": {
+    "48": "icons/quantfox.svg",
+    "96": "icons/quantfox.svg"
+  },
+  "background": {
+    "scripts": [
+      "background.js"
+    ],
+    "type": "module"
+  },
+  "action": {
+    "default_title": "QuantFox",
+    "default_popup": "popup.html",
+    "default_icon": "icons/quantfox.svg"
+  },
+  "permissions": [
+    "webRequest",
+    "webRequestBlocking",
+    "dns",
+    "storage"
+  ],
+  "host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ]
+}

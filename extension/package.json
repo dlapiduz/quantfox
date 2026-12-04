@@ -1,0 +1,31 @@
+{
+  "name": "quantfox",
+  "version": "0.1.0",
+  "description": "Firefox add-on: is your connection quantum-safe, and does the site have IPv6?",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/dlapiduz/quantfox.git",
+    "directory": "extension"
+  },
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=23.6"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test \"test/**/*.test.ts\"",
+    "lint": "web-ext lint --source-dir dist",
+    "check": "npm run typecheck && npm test && npm run build && npm run lint",
+    "package": "npm run build && web-ext build --source-dir dist --artifacts-dir ../bin --overwrite-dest",
+    "e2e": "npm run build && node scripts/e2e.mjs"
+  },
+  "devDependencies": {
+    "@types/firefox-webext-browser": "143.0.1",
+    "@types/node": "26.6.11",
+    "typescript": "7.0.2",
+    "web-ext": "10.9.0"
+  }
+}

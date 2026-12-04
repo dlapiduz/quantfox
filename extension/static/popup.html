@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>QuantFox</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header>
+      <canvas id="icon" width="40" height="40" aria-hidden="true"></canvas>
+      <div>
+        <h1 id="host">…</h1>
+        <p id="checked"></p>
+      </div>
+    </header>
+
+    <section id="access" class="card note" hidden>
+      <h2>QuantFox can't see your sites yet</h2>
+      <p>
+        To read the key exchange of each connection, Firefox needs to let QuantFox
+        see the sites you visit. Nothing is sent anywhere: QuantFox only reads what
+        Firefox already knows.
+      </p>
+      <button id="allow" type="button" class="primary">Allow access to websites</button>
+    </section>
+
+    <section id="pq-card" class="card" data-verdict="checking">
+      <h2>Encryption</h2>
+      <p id="pq-verdict" class="verdict">Checking…</p>
+      <dl id="pq-details"></dl>
+      <p id="pq-tags" class="tags"></p>
+      <p id="pq-note" class="warning" hidden></p>
+      <button id="upgrade" type="button" class="primary" hidden>Switch to HTTPS</button>
+    </section>
+
+    <section id="v6-card" class="card" data-verdict="unknown">
+      <h2>IPv6</h2>
+      <p id="v6-verdict" class="verdict">—</p>
+      <dl id="v6-details"></dl>
+    </section>
+
+    <footer><button id="recheck" type="button">Check again</button></footer>
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

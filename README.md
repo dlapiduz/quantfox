@@ -21,13 +21,17 @@ along with IPv6, the other "is this site keeping up?" signal.
 
 ## The icon
 
+The icon is a lattice, as in the lattice-based ML-KEM that makes a key
+exchange quantum-safe. Its colour is the post-quantum answer; the badge is
+IPv6.
+
 | Icon | Meaning |
 |---|---|
-| green padlock | Quantum-safe key exchange |
-| amber padlock | Classical key exchange: not quantum-safe |
-| red open padlock | This page is `http:`, but the site has HTTPS (the popup offers to switch) |
-| red padlock, struck through | The site has no working HTTPS (Firefox's reason is in the popup) |
-| grey `?` | Firefox couldn't tell (offline, timed out) |
+| green lattice | Quantum-safe key exchange |
+| yellow lattice | Classical key exchange: not quantum-safe |
+| red lattice | This page is `http:` (if the site has HTTPS, the popup offers to switch) |
+| red lattice, struck through | The site has no working HTTPS (Firefox's reason is in the popup) |
+| grey lattice | Checking, or Firefox couldn't tell (offline, timed out) |
 | `v6` badge, blue | The site has IPv6 and you're using it |
 | `v6` badge, grey | The site has IPv6; you connected over IPv4 |
 

@@ -3,96 +3,55 @@ import type { Glyph } from "./visual.ts";
 
 type Ctx = OffscreenCanvasRenderingContext2D | CanvasRenderingContext2D;
 
+// The lattice: 3×3 nodes joined in a grid, with one diagonal (design: QuantFox
+// icons, redrawn as vectors so they stay sharp from 16 px up).
+const AT = [4.5, 16, 27.5];
+const NODE = 3.3;
+const LINE = 2.3;
+
 export function drawIcon(ctx: Ctx, size: number, color: string, glyph: Glyph): void {
   const k = size / 32;
   ctx.save();
   ctx.scale(k, k);
   ctx.clearRect(0, 0, 32, 32);
-
+  ctx.globalAlpha = glyph === "faint" ? 0.55 : 1;
+  ctx.strokeStyle = color;
   ctx.fillStyle = color;
-  roundRect(ctx, 1, 1, 30, 30, 8);
-  ctx.fill();
-
-  ctx.fillStyle = "#fff";
-  ctx.strokeStyle = "#fff";
+  ctx.lineWidth = LINE;
   ctx.lineCap = "round";
-  switch (glyph) {
-    case "lock":
-    case "open-lock": {
-      // Shackle: both legs reach the body when closed; the right one lifts when open.
-      ctx.lineWidth = 3;
+  ctx.beginPath();
+  for (const a of AT) {
+    ctx.moveTo(AT[0]!, a);
+    ctx.lineTo(AT[2]!, a);
+    ctx.moveTo(a, AT[0]!);
+    ctx.lineTo(a, AT[2]!);
+  }
+  ctx.moveTo(AT[0]!, AT[2]!);
+  ctx.lineTo(AT[2]!, AT[0]!);
+  ctx.stroke();
+  for (const x of AT) {
+    for (const y of AT) {
       ctx.beginPath();
-      if (glyph === "lock") {
-        ctx.moveTo(11, 15);
-        ctx.lineTo(11, 11.5);
-        ctx.arc(16, 11.5, 5, Math.PI, 0);
-        ctx.lineTo(21, 15);
-      } else {
-        ctx.moveTo(11, 15);
-        ctx.lineTo(11, 9);
-        ctx.arc(16, 9, 5, Math.PI, 0);
-        ctx.lineTo(21, 10.5);
-      }
-      ctx.stroke();
-      roundRect(ctx, 8, 14.5, 16, 12, 2.5);
+      ctx.arc(x, y, NODE, 0, 2 * Math.PI);
       ctx.fill();
-      break;
     }
-    case "no-lock": {
-      // An open padlock struck through: no HTTPS at all.
-      ctx.lineWidth = 3;
-      ctx.beginPath();
-      ctx.moveTo(11, 15);
-      ctx.lineTo(11, 9);
-      ctx.arc(16, 9, 5, Math.PI, 0);
-      ctx.lineTo(21, 10.5);
-      ctx.stroke();
-      roundRect(ctx, 8, 14.5, 16, 12, 2.5);
-      ctx.fill();
-      ctx.save();
-      ctx.strokeStyle = color; // knock the slash out of the white glyph
-      ctx.lineWidth = 6;
-      ctx.beginPath();
-      ctx.moveTo(5, 27);
-      ctx.lineTo(27, 5);
-      ctx.stroke();
-      ctx.restore();
-      ctx.lineWidth = 2.6;
-      ctx.beginPath();
-      ctx.moveTo(6, 26);
-      ctx.lineTo(26, 6);
-      ctx.stroke();
-      break;
-    }
-    case "question":
-      ctx.font = "bold 22px system-ui, sans-serif";
-      ctx.textAlign = "center";
-      ctx.textBaseline = "middle";
-      ctx.fillText("?", 16, 17.5);
-      break;
-    case "dots":
-      for (const x of [9, 16, 23]) {
-        ctx.beginPath();
-        ctx.arc(x, 16, 2.6, 0, 2 * Math.PI);
-        ctx.fill();
-      }
-      break;
-    case "dash":
-      roundRect(ctx, 9, 14.5, 14, 3, 1.5);
-      ctx.fill();
-      break;
+  }
+  if (glyph === "struck") {
+    // Knock a gap out of the lattice, then draw the slash in it.
+    ctx.globalCompositeOperation = "destination-out";
+    ctx.lineWidth = 7;
+    ctx.beginPath();
+    ctx.moveTo(1, 1); // against the lattice's own diagonal, so it reads as a strike
+    ctx.lineTo(31, 31);
+    ctx.stroke();
+    ctx.globalCompositeOperation = "source-over";
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(2.5, 2.5);
+    ctx.lineTo(29.5, 29.5);
+    ctx.stroke();
   }
   ctx.restore();
-}
-
-function roundRect(ctx: Ctx, x: number, y: number, w: number, h: number, r: number): void {
-  ctx.beginPath();
-  ctx.moveTo(x + r, y);
-  ctx.arcTo(x + w, y, x + w, y + h, r);
-  ctx.arcTo(x + w, y + h, x, y + h, r);
-  ctx.arcTo(x, y + h, x, y, r);
-  ctx.arcTo(x, y, x + w, y, r);
-  ctx.closePath();
 }
 
 const cache = new Map<string, Record<string, ImageData>>();

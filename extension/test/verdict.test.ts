@@ -127,16 +127,16 @@ describe("IPv6 verdict", () => {
 describe("toolbar look", () => {
   it("colours by post-quantum and badges by IPv6", () => {
     const safeV6 = visualFor(judge({ url: "https://site.test/", ip: "2001:db8::1", tls: tls() }));
-    assert.deepEqual([safeV6.color, safeV6.glyph, safeV6.badgeText, safeV6.badgeColor], [COLORS.quantumSafe, "lock", "v6", COLORS.v6Used]);
+    assert.deepEqual([safeV6.color, safeV6.glyph, safeV6.badgeText, safeV6.badgeColor], [COLORS.quantumSafe, "lattice", "v6", COLORS.v6Used]);
 
     const classicV4 = visualFor(judge({ url: "https://site.test/", ip: "192.0.2.1", tls: tls({ group: "x25519", postQuantum: false }) }));
     assert.deepEqual([classicV4.color, classicV4.badgeText, classicV4.badgeColor], [COLORS.classical, "v6", COLORS.v6Available]);
 
     const http = visualFor(judge({ url: "http://site.test/", ip: "192.0.2.1" }, done(tls({ from: "check" })), dns([])));
-    assert.deepEqual([http.color, http.glyph, http.badgeText], [COLORS.notEncrypted, "open-lock", ""]);
+    assert.deepEqual([http.color, http.glyph, http.badgeText], [COLORS.notEncrypted, "lattice", ""]);
 
     const noHttps = visualFor(judge({ url: "http://site.test/" }, done(tls({ group: undefined, error: "refused" }))));
-    assert.deepEqual([noHttps.color, noHttps.glyph], [COLORS.notEncrypted, "no-lock"]);
+    assert.deepEqual([noHttps.color, noHttps.glyph], [COLORS.notEncrypted, "struck"]);
   });
 
   it("adds a line when a root installed on this computer is in the path", () => {

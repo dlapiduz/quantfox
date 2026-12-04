@@ -2,7 +2,8 @@
 // badge for IPv6. Pure, so the mapping is tested; icon.ts draws it.
 import type { Assessment } from "./types.ts";
 
-export type Glyph = "lock" | "open-lock" | "no-lock" | "question" | "dots" | "dash";
+/** The lattice (as in lattice-based ML-KEM); struck through when the site has no working HTTPS; faint for non-websites. */
+export type Glyph = "lattice" | "struck" | "faint";
 
 export interface Visual {
   color: string;
@@ -13,9 +14,9 @@ export interface Visual {
 }
 
 export const COLORS = {
-  quantumSafe: "#15803d",
-  classical: "#d97706",
-  notEncrypted: "#dc2626",
+  quantumSafe: "#03bf31",
+  classical: "#fbbc01",
+  notEncrypted: "#fb101c",
   unknown: "#6b7280",
   quiet: "#a1a1aa",
   v6Used: "#2563eb",
@@ -23,13 +24,13 @@ export const COLORS = {
 } as const;
 
 const PQ_LOOK = {
-  "quantum-safe": { color: COLORS.quantumSafe, glyph: "lock" },
-  classical: { color: COLORS.classical, glyph: "lock" },
-  "not-encrypted": { color: COLORS.notEncrypted, glyph: "open-lock" },
-  "no-https": { color: COLORS.notEncrypted, glyph: "no-lock" },
-  checking: { color: COLORS.quiet, glyph: "dots" },
-  unknown: { color: COLORS.unknown, glyph: "question" },
-  "not-a-website": { color: COLORS.quiet, glyph: "dash" },
+  "quantum-safe": { color: COLORS.quantumSafe, glyph: "lattice" },
+  classical: { color: COLORS.classical, glyph: "lattice" },
+  "not-encrypted": { color: COLORS.notEncrypted, glyph: "lattice" },
+  "no-https": { color: COLORS.notEncrypted, glyph: "struck" },
+  checking: { color: COLORS.quiet, glyph: "lattice" },
+  unknown: { color: COLORS.unknown, glyph: "lattice" },
+  "not-a-website": { color: COLORS.quiet, glyph: "faint" },
 } as const satisfies Record<Assessment["pq"], { color: string; glyph: Glyph }>;
 
 export function visualFor(a: Assessment): Visual {

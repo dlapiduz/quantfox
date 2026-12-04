@@ -47,15 +47,18 @@ exchange. The popup says "key exchange" so nobody reads more into it.
 
 Drawn per tab. **Colour and glyph = post-quantum. Badge = IPv6.**
 
+The glyph is a lattice (3×3 nodes, grid plus one diagonal), after the
+lattice-based ML-KEM, drawn as vectors in `icon.ts` so it's sharp at 16 px.
+
 | State | Icon | Tooltip line |
 |---|---|---|
-| Quantum-safe | green, closed padlock | Quantum-safe key exchange (mlkem768x25519) |
-| Classical | amber, closed padlock | Classical key exchange (x25519), not quantum-safe |
-| Not encrypted (`http:` page; the site has HTTPS) | red, open padlock | Not encrypted: this page is HTTP, but the site has HTTPS (quantum-safe, mlkem768x25519) |
-| No working HTTPS | red, struck-through padlock | No working HTTPS: Peer's Certificate has expired |
-| Checking | light grey, three dots | Checking key exchange… |
-| Unknown (Firefox couldn't tell) | grey, `?` | Couldn't check key exchange: *reason* |
-| Not a website (`about:`, `file:`, add-on pages) | light grey, dash | Not a website |
+| Quantum-safe | green lattice `#03bf31` | Quantum-safe key exchange (mlkem768x25519) |
+| Classical | yellow lattice `#fbbc01` | Classical key exchange (x25519), not quantum-safe |
+| Not encrypted (`http:` page) | red lattice `#fb101c` | Not encrypted: this page is HTTP, but the site has HTTPS (quantum-safe, mlkem768x25519) |
+| No working HTTPS | red lattice, struck through | No working HTTPS: Peer's Certificate has expired |
+| Checking | light grey lattice | Checking key exchange… |
+| Unknown (Firefox couldn't tell) | grey lattice | Couldn't check key exchange: *reason* |
+| Not a website (`about:`, `file:`, add-on pages) | faint grey lattice | Not a website |
 
 | IPv6 | Badge |
 |---|---|
@@ -169,5 +172,6 @@ The icon stays two signals; these would go in the popup.
 ## Open questions
 
 1. Listed on addons.mozilla.org, or unlisted?
-2. Colour-blind check: Quantum-safe and Classical share the padlock glyph.
-   Should Quantum-safe get a distinct one?
+2. Colour-blind check: every state but "no working HTTPS" is the same
+   lattice in a different colour (the tooltip always says it in words).
+   Should quantum-safe and classical differ in shape too?

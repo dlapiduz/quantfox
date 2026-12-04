@@ -4,7 +4,7 @@
 
 First version.
 
-- Toolbar icon per tab: post-quantum key exchange (colour and glyph) and
+- Toolbar icon per tab: a lattice whose colour is the post-quantum key exchange verdict, and
   IPv6 (badge), with both answers in the tooltip.
 - `http:` pages: whether the site has working HTTPS, its key exchange, and a
   *Switch to HTTPS* button.

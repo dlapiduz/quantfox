@@ -26,6 +26,6 @@
     "@types/firefox-webext-browser": "143.0.1",
     "@types/node": "26.6.11",
     "typescript": "7.0.2",
-    "web-ext": "10.9.0"
+    "web-ext": "10.10.0"
   }
 }

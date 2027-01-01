@@ -20,7 +20,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0 # scan every commit, not just the last
-      - uses: gitleaks/gitleaks-action@v2 # reads .gitleaks.toml
+      - uses: gitleaks/gitleaks-action@v3 # reads .gitleaks.toml
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITLEAKS_ENABLE_COMMENTS: false
